@@ -140,3 +140,79 @@ Runs on the survivors after composition, plus a random 100 labeled features as a
 ### F. Hand reading
 Every final candidate is read by chud and Claude: top examples, held-out examples, the words they're
 most often confused with, and the tokens it pushes toward (`promotes`). Nothing gets a name before that.
+
+---
+
+## Amendment 2, fixed Thu 2026-12-24 evening, before any data from C, D or E
+
+The commit that adds this (repo `lexical-gaps`, PR #3) is the record of the time. Cutoffs 1–5 and steps A and B
+are unchanged. Where this amendment conflicts with the addendum above, this amendment holds. Each change comes
+from a pass over what the question needs: a feature counts as nameless only if it is real (cutoffs 1–3 and 5,
+B1), no human-terms route describes it (C1, C3, D), and two readers can't name it (F).
+
+### G1. One bar for every describing route: the two-bar rule
+- Problem: C1 as written scored against random negatives only. Cutoff 1 caps density at 5%, so every feature
+  is a strict subset of any category more common than that. A survivor that stays within one part of speech is
+  "explained" by that single literal (for nouns, TPR ≈ 1 and FPR ≈ the noun share, about 0.85–0.9 balanced
+  accuracy). Such a formula names a superset, not the feature.
+- Rule: a route describes a feature only if its description scores > 0.60 balanced accuracy against **both**
+  (a) random non-firing positions (the registered bar) and (b) **POS-matched** non-firing positions: drawn to
+  match the positives' distribution of coarse spaCy POS on the marked word, same count as the positives, same
+  chunk parity. If a POS has too few non-firing positions, all of them are used and the shortfall is reported.
+- Applies to C1, C3 and D. Each bar alone is also reported, and C1's result under the addendum's rule
+  (random negatives only) is reported as the version first written.
+
+### G2. C1
+- Beam search on odd chunks maximizes the smaller of the two balanced accuracies. Scored on even chunks.
+- Explained = passes the two-bar rule on even chunks. Explained survivors drop out. The 200-feature labeled
+  reference run is scored the same way.
+
+### G3. C2 is cut
+Its literals are other features, not words, so it can't show a feature is describable in human terms, and it
+removed nothing. It will not be run.
+
+### G4. C3 removes features
+- A short token rule is a description in human terms ("the word before *of*"), so leaving it to F would turn
+  a mechanical test into a judgment call.
+- Order: survivors → C1 removes → C3 removes → D.
+- A survivor left after C1 is explained by C3 if its primary (τ = 0) rule passes the two-bar rule on the even
+  chunks, scored as the addendum says. Rules that use offsets > 0 count: they describe where the feature fires,
+  even though they are correlates, not inputs. Their share is reported.
+- Features below Singh's floors can't be scored. They are not removed, go on to D, and are counted separately.
+- τ = 0.15 stays secondary and descriptive. Singh's own F1, TPR and FPR are still reported.
+
+### G5. D
+- Positives: 40 held-out (even-chunk) firing positions spread evenly over the sorted activation range, as in
+  stage 2. If a feature has fewer than 40, all are used and the number is reported.
+- Negatives: 40 random and 40 POS-matched non-firing positions, even chunks.
+- Labeled = the best of 3 descriptions passes the two-bar rule. Features not labeled are the **final
+  candidates**.
+- Secondary, reported alongside: the same with positives drawn from the top half of activations only.
+- Validity checks use the registered bar alone (random negatives), because that is the rule the check features
+  were labeled by: the wrong-label control must land between 0.45 and 0.55, and at least 90% of 100 check
+  features must stay labeled. The check features are drawn at random from those with a stage-2 best `bal` ≥ 0.70,
+  so that stage-2 lucky passes don't fail the check.
+
+### G6. E
+- Unlabeled means the stage-2 rule (best `bal` ≤ 0.60, random negatives), whatever cutoff 5 says. E compares
+  labelability by the 8B pipeline. It does not measure namelessness.
+- Added secondary: CMH stratified by model × firing-density quartile × single-word (B2's definition).
+- Reported per group: how many sampled features labeling skipped (fewer than 6 odd-chunk or 5 even-chunk
+  firings), and strata that drop out of the CMH.
+
+### G7. F
+- Each final candidate gets one verdict: junk, describable after all, or nameless.
+- chud and Claude record verdicts separately before discussing them. A feature counts as nameless only if
+  both mark it nameless. Disagreements are reported.
+
+### G8. Headline estimand
+- Population: the 13,872 shared features (cutoffs 1–3) in these four models. Sample: the 2,000 drawn in
+  s2-full, 500 at random per model.
+- Reported: the share that end as final candidates, and the share marked nameless in F. Per model with Wilson
+  95% CIs. Pooled weighted by each model's number of shared features, with a 95% CI from a stratified bootstrap
+  (10,000 resamples within model).
+
+### G9. Scope of the claim
+"Nameless" here means no automatic route described the feature and two readers couldn't name it. Nothing in
+this study tests every human language or speaker. The human test (ROADMAP task 7) would, and it is outside this
+registration.
