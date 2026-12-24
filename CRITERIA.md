@@ -69,6 +69,45 @@ dictionary ("fires" or "doesn't fire"). Candidates can be limited to the 200 fea
 with the survivor, by Jaccard similarity. Report how many survivors are explained at > 0.60 and at > 0.80,
 and for each explaining formula, how many of its parts are labeled features. C2 removes nothing.
 
+**C3, token route (secondary, descriptive).** Added Thu 2026-12-24 after 5 pm Central, before any part of C
+had run; the commit that adds it is the record of the time. Literals are (offset, token) pairs in each model's own
+tokens, fit as monotone linear threshold functions by the method of Singh (2026), "Executable annotations of SAE
+features," ICLR 2027, [arXiv 2612.29416](https://arxiv.org/abs/2612.29416).
+- Why: on the standard detection benchmark, Singh's token rules outscore LLM descriptions, and at natural
+  prevalence they score about 5–24× higher (abstract). In his census of the layer-19 65k dictionary, 75% of true
+  positives need at most 3 literals (Section 4). Short token phrases are the likeliest place for an "unlabeled" survivor to turn out
+  describable after all, and C1's categories don't cover them.
+- Code: Singh's released code, unchanged, with default settings except the label threshold, which the
+  code makes you set (`-t 0` for the primary run, `-t 0.15 --band-exclude` for the secondary), at
+  [github.com/ansingh1214/feature-dissection](https://github.com/ansingh1214/feature-dissection), commit
+  `de30e4e90dff01d33dd4fa2ac99b1c27f69300ca` (MIT). Its defaults split the text into contiguous blocks of 25%
+  train, 25% tune and 50% test, fit an ℓ1-penalized non-negative logistic model over 75 λ values, and pick λ
+  and the decision threshold by F1 at natural prevalence on the tune block (Section 2 and the appendices).
+  The only new code is the activation step, which the README says each new model must supply.
+- Features: all 2,000 sampled in s2-full, so one run covers survivors, labeled features and C1's 200
+  reference features.
+- Activations: each model's seed-0 dictionary, rerun on every token (s1c stored aligned word positions only).
+  This step needs a GPU.
+- Text given to Singh's pipeline: the odd chunks of `eval.json`, plus the first 5M tokens (counted in each
+  model's own tokens, documents in file order) of FineWeb `sample/10BT/001_00000.parquet`, a file stage 1
+  didn't use. The even chunks are never shown to it. The extra text is there because the code skips any
+  feature with fewer than 10 train or 5 tune positives, and the odd chunks alone would leave many rare
+  features below that.
+- Labels: primary τ = 0, so a token is positive if the feature fires at all. That is the setting of Singh's
+  Section 3, where his rules were compared with LLM descriptions, and it matches cutoff 4. Secondary τ = 0.15
+  of the range, the setting of his Section 4 census, with firing tokens below it dropped. For TopK the floor
+  of the range is 0 and the top is the feature's largest activation in Singh's text.
+- Scores: Singh's own F1, TPR and FPR at natural prevalence on his test block. Then, on the same scale as
+  cutoff 4 and C1, balanced accuracy and ROC AUC on the even chunks with C1's positives and negatives. Each
+  aligned word position is scored at the token that ends at that word boundary, with its own chunk as context,
+  using the rule exactly as output (weights, intercept and threshold).
+- Report: how many features fall below Singh's floors (a separate category, neither explained nor
+  unexplained); how many survivors, survivors after composition, and labeled features clear 0.60 and 0.80
+  balanced accuracy; the number of literals per rule; and each rule's share of weight on offsets > 0. For these
+  autoregressive models, those literals are correlates of firing, not inputs to it (Singh 2026, footnote 1).
+- C3 removes nothing. A rule like "*as* right after *such*" fits exactly but may not be a concept. Whether such
+  a rule counts as a word gets decided in F, with the actual rules in hand.
+
 ### D. Stronger labeler
 Runs on the survivors after composition, plus a random 100 labeled features as a check.
 - Model: the strongest open model that fits in 4-bit on Kaggle's 2×T4 (first choice Qwen3-30B-A3B,
