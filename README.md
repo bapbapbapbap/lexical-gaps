@@ -9,6 +9,13 @@ Here they're the object of study.
 
 **Status (Dec 24, 2026): in progress. Nothing about untranslatable concepts has been found or ruled out yet.**
 
+Hewitt, Geirhos & Kim (2025) argued that some concepts are machine-only. As far as a literature check in Dec 2026
+found, nobody has counted them. The study reports three things: (1) the share of the shared vocabulary that no
+automatic route (composed linguistic categories, short token rules, a stronger labeler) can describe, with Wilson
+CIs; (2) whether being shared across models changes how describable a feature is (test E); (3) any candidates
+that two readers still can't name. "Nameless" means exactly that: no automatic route and two readers. Nothing
+here tests every human language or speaker.
+
 ## What is and isn't preregistered
 
 - Cutoffs 1–5 in [`CRITERIA.md`](CRITERIA.md) were fixed on Dec 23, 2026, before any data. They were recorded in a
@@ -20,7 +27,11 @@ Here they're the object of study.
   stratified by model and firing density. The reason is in `CRITERIA.md`, and the first version is in this
   repository's first commit.
 - C3, a token-pattern version of the composition test that uses the method and released code of Singh (2026), was
-  added after 5 pm the same day, before any part of C had run. It's descriptive and removes nothing.
+  added after 5 pm the same day, before any part of C had run.
+- Amendment 2 in `CRITERIA.md` was fixed the evening of Dec 24, before any data from C, D or E. It sets one
+  bar for every describing route (balanced accuracy > 0.60 against both random and part-of-speech-matched
+  negatives), cuts C2, makes C3 remove features, specifies the stronger labeler and the hand reading, adds a
+  lexicality stratum to E, and fixes the headline estimand. The reason for each change is given there.
 - This repository's first commit is the first outside record of that plan. Git commit dates can be set by hand, so it
   isn't proof on its own.
 
@@ -88,7 +99,7 @@ The 747 are candidates, not findings. The main reasons:
 
 | File | What |
 |---|---|
-| `CRITERIA.md` | Cutoffs 1–5 and the Dec 24 addendum (tests A–F) |
+| `CRITERIA.md` | Cutoffs 1–5, the Dec 24 addendum (tests A–F) and Amendment 2 |
 | `stage1c.py` | Dictionaries and cross-model matching, as run on Kaggle (2×T4) |
 | `stage2.py` | Labeling and causal tests. As saved, `TINY = True`. The full run used `TINY = False` (500 features per model). |
 
