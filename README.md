@@ -15,7 +15,10 @@ Here they're the object of study.
   private project, not timestamped publicly.
 - Stages 1 and 2 (cutoffs 1–5 on a sample) have already run. Results are below.
 - The addendum in `CRITERIA.md` (tests A–F: sanity checks, a composition test, a stronger labeler, and shared vs unshared
-  features) was fixed on Dec 24, 2026 at 3 pm Central, before any of those tests ran.
+  features) was fixed on Dec 24, 2026 at 3 pm Central, before any of those tests ran. Test E was corrected at
+  5 pm the same day, still before any E data, from a one-sided test stratified by model to a two-sided test
+  stratified by model and firing density. The reason is in `CRITERIA.md`, and the first version is in this
+  repository's first commit.
 - This repository's first commit is the first outside record of that plan. Git commit dates can be set by hand, so it
   isn't proof on its own.
 

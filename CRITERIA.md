@@ -83,10 +83,20 @@ Runs on the survivors after composition, plus a random 100 labeled features as a
 - Sample 500 features per model that are usable and repeat, but match (r >= 0.5) at most 1 other model.
 - Label them with the identical stage-2 pipeline (Qwen3-8B, same prompts and scoring), and run the
   same causal step.
-- Hypothesis: shared features are unlabeled more often than unshared ones.
-- Test: Cochran–Mantel–Haenszel stratified by model, one-sided, α = 0.05. Report per-model rates and the
-  pooled odds ratio with a 95% CI. Also report rates within firing-density quartiles, since sharing
-  may track frequency. The result is reported either way.
+- Question: once firing density is held fixed, does being shared change how often a feature is unlabeled,
+  in either direction?
+- Test: Cochran–Mantel–Haenszel stratified by model × firing-density quartile (quartiles of the held-out
+  firing rate, computed within each model on the pooled shared + unshared sample), two-sided, α = 0.05.
+  Report the pooled odds ratio (shared vs unshared, odds of unlabeled) with a 95% CI, plus rates per model
+  and per quartile. Also report the model-only CMH, the analysis as first written.
+- Reading: OR > 1 means shared features are harder to describe, as nameless concepts in a shared vocabulary
+  would predict. OR < 1 means the shared vocabulary is the describable core and the hard features are
+  model-specific. A null means labeling failures don't depend on sharing. Reported either way.
+- Corrected Thu 2026-12-24, 5 pm Central, before any E data existed. The first version (in the 4:43 pm
+  repo commit) was one-sided, betting that shared features are unlabeled more often, and stratified by model
+  only. Prior work found after it was written points the other way, and sharing tracks firing density
+  (`claude/LITERATURE.md`, Novelty check). So the one-sided version would have reported the likeliest
+  outcome as a plain null.
 
 ### F. Hand reading
 Every final candidate is read by chud and Claude: top examples, held-out examples, the words they're
