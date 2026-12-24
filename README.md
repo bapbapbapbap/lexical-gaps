@@ -19,6 +19,8 @@ Here they're the object of study.
   5 pm the same day, still before any E data, from a one-sided test stratified by model to a two-sided test
   stratified by model and firing density. The reason is in `CRITERIA.md`, and the first version is in this
   repository's first commit.
+- C3, a token-pattern version of the composition test that uses the method and released code of Singh (2026), was
+  added after 5 pm the same day, before any part of C had run. It's descriptive and removes nothing.
 - This repository's first commit is the first outside record of that plan. Git commit dates can be set by hand, so it
   isn't proof on its own.
 
