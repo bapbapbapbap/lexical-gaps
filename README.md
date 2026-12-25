@@ -32,6 +32,9 @@ here tests every human language or speaker.
   bar for every describing route (balanced accuracy > 0.60 against both random and part-of-speech-matched
   negatives), cuts C2, makes C3 remove features, specifies the stronger labeler and the hand reading, adds a
   lexicality stratum to E, and fixes the headline estimand. The reason for each change is given there.
+- [`PREREG.md`](PREREG.md) (OSF Preregistration template, added in PR #4 on Dec 24, 2026, before any data from C,
+  D, E or F) is the binding plan; where it and `CRITERIA.md` disagree, it holds. It makes E co-primary, blinds the
+  hand reading with decoys, and fixes the deviation rules.
 - This repository's first commit is the first outside record of that plan. Git commit dates can be set by hand, so it
   isn't proof on its own.
 
@@ -99,6 +102,7 @@ The 747 are candidates, not findings. The main reasons:
 
 | File | What |
 |---|---|
+| `PREREG.md` | The binding plan (OSF Preregistration template) |
 | `CRITERIA.md` | Cutoffs 1–5, the Dec 24 addendum (tests A–F) and Amendment 2 |
 | `stage1c.py` | Dictionaries and cross-model matching, as run on Kaggle (2×T4) |
 | `stage2.py` | Labeling and causal tests. As saved, `TINY = True`. The full run used `TINY = False` (500 features per model). |
