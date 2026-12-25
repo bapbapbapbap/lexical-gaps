@@ -151,7 +151,7 @@ penalize clean-top, messy-tail features (D's top-half secondary). Overlapping tr
 independent. Both readers designed the study, one is a Claude model that helped write it, and both know roughly the
 decoy share; decoys measure this bias, not remove it.
 
-**Materials.** Code MIT; text and data CC BY 4.0. Attached: `CRITERIA.md`, `ROADMAP.md`, `stage1c.py`, `stage2.py`,
+**Materials.** Code MIT; text and data CC BY 4.0. Attached: `CRITERIA.md`, `stage1c.py`, `stage2.py`,
 this document. Repo `bapbapbapbap/lexical-gaps` and Kaggle runs `leftovers-s1c`, `leftovers-s2-full` are private
 until the write-up, then public.
 
@@ -168,3 +168,4 @@ until the write-up, then public.
 | 5:10 pm, PR #2 | C3 added | C |
 | 5:40 pm, PR #3 | Amendment 2: two-bar rule, C2 cut, C3 removes, D/E/F, estimand | C, D, E |
 | PR #4 (this registration) | E co-primary; F blinded (decoys, fresh IDs, sealed key, counts-only results, incognito reader, validity rule); "words most often confused with" dropped from F (never defined); zero-count interval; deviation rules; exploratory list | C, D, E, F |
+| Thu 12-24, before registering | `ROADMAP.md` dropped from attachments (internal work plan); no change to method | — |

@@ -33,7 +33,7 @@ here tests every human language or speaker.
   negatives), cuts C2, makes C3 remove features, specifies the stronger labeler and the hand reading, adds a
   lexicality stratum to E, and fixes the headline estimand. The reason for each change is given there.
 - [`PREREG.md`](PREREG.md) (OSF Preregistration template, added in PR #4 on Dec 24, 2026, before any data from C,
-  D, E or F) is the binding plan; where it and `CRITERIA.md` disagree, it holds. It makes E co-primary, blinds the
+  D, E or F; registered on OSF as [osf.io/msw79](https://osf.io/msw79) the same evening) is the binding plan; where it and `CRITERIA.md` disagree, it holds. It makes E co-primary, blinds the
   hand reading with decoys, and fixes the deviation rules.
 - This repository's first commit is the first outside record of that plan. Git commit dates can be set by hand, so it
   isn't proof on its own.
